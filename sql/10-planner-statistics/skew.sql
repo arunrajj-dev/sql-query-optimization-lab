@@ -1,0 +1,10 @@
+BEGIN;
+CREATE TEMP TABLE stats_demo (LIKE bookings INCLUDING DEFAULTS) ON COMMIT DROP;
+INSERT INTO stats_demo SELECT * FROM bookings WHERE technician_id <> 101 ORDER BY id LIMIT 1000;
+CREATE INDEX ON stats_demo(technician_id);
+ANALYZE stats_demo;
+INSERT INTO stats_demo SELECT * FROM bookings ORDER BY id LIMIT 9000;
+EXPLAIN (ANALYZE, BUFFERS) SELECT sum(total_amount) FROM stats_demo WHERE technician_id = 101;
+ANALYZE stats_demo;
+EXPLAIN (ANALYZE, BUFFERS) SELECT sum(total_amount) FROM stats_demo WHERE technician_id = 101;
+ROLLBACK;

@@ -1,0 +1,1 @@
+SELECT attname, n_distinct, most_common_vals, most_common_freqs, correlation FROM pg_stats WHERE schemaname = 'lab' AND tablename = 'bookings' AND attname IN ('status', 'technician_id') ORDER BY attname;
