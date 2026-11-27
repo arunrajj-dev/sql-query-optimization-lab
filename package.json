@@ -1,0 +1,33 @@
+{
+  "name": "sql-query-optimization-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.13.0"
+  },
+  "scripts": {
+    "db:migrate": "node --env-file-if-exists=.env src/database.ts migrate",
+    "db:reset": "node --env-file-if-exists=.env src/database.ts reset",
+    "db:seed": "node --env-file-if-exists=.env src/database.ts seed",
+    "benchmark": "node --env-file-if-exists=.env src/benchmark.ts",
+    "exercise": "node --env-file-if-exists=.env src/exercise.ts",
+    "test": "node --env-file-if-exists=.env node_modules/vitest/vitest.mjs run --no-file-parallelism",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "pg": "8.16.3"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@types/pg": "8.15.6",
+    "eslint": "9.39.1",
+    "prettier": "3.7.4",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.49.0",
+    "vitest": "4.0.15"
+  }
+}

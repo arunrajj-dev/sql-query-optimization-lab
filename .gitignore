@@ -1,0 +1,5 @@
+.env
+node_modules/
+benchmarks/results/
+.npm-cache/
+.local-pg/
