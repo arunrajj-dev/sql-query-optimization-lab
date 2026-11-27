@@ -1,0 +1,1 @@
+WITH daily AS (SELECT date_trunc('day', paid_at) AS day, sum(amount) AS revenue FROM payments WHERE paid_at IS NOT NULL GROUP BY day) SELECT day, revenue, sum(revenue) OVER (ORDER BY day ROWS UNBOUNDED PRECEDING) AS running_total FROM daily ORDER BY day;

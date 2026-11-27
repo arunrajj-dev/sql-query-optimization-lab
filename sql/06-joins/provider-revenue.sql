@@ -1,0 +1,1 @@
+SELECT t.provider_id, date_trunc('month', p.paid_at) AS month, sum(p.amount) AS revenue FROM payments p JOIN bookings b ON b.id = p.booking_id JOIN technicians t ON t.id = b.technician_id WHERE p.status = 'paid' AND p.paid_at >= TIMESTAMPTZ '2026-01-01 UTC' AND p.paid_at < TIMESTAMPTZ '2026-02-01 UTC' GROUP BY t.provider_id, month ORDER BY t.provider_id, month;

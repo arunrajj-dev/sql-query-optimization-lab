@@ -1,0 +1,1 @@
+WITH totals AS (SELECT technician_id, count(*) AS total FROM bookings GROUP BY technician_id HAVING count(*) >= 5) SELECT technician_id, total, dense_rank() OVER (ORDER BY total DESC) AS rank FROM totals ORDER BY rank, technician_id;
