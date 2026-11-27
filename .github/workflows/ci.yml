@@ -10,8 +10,6 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    env:
-      LAB_PASSWORD: ci-disposable-lab
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,6 +20,11 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run format:check
+      - name: Generate disposable database password
+        run: |
+          lab_password=$(openssl rand -hex 24)
+          echo "::add-mask::$lab_password"
+          echo "LAB_PASSWORD=$lab_password" >> "$GITHUB_ENV"
       - run: docker compose up -d --wait
       - run: npm run db:migrate
       - run: npm run db:seed -- small

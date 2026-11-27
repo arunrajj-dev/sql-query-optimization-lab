@@ -9,7 +9,17 @@ services:
     ports:
       - '127.0.0.1:${LAB_PORT:-55432}:5432'
     healthcheck:
-      test: ['CMD', 'pg_isready', '-U', 'lab', '-d', 'optimization_lab']
+      test:
+        [
+          'CMD',
+          'pg_isready',
+          '-h',
+          '127.0.0.1',
+          '-U',
+          'lab',
+          '-d',
+          'optimization_lab',
+        ]
       interval: 2s
       timeout: 3s
       retries: 30
