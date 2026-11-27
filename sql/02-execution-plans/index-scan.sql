@@ -1,0 +1,1 @@
+EXPLAIN (ANALYZE, BUFFERS) SELECT full_name FROM users WHERE id = 10;

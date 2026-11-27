@@ -1,0 +1,11 @@
+BEGIN;
+SET LOCAL enable_hashjoin = off;
+SET LOCAL enable_mergejoin = off;
+EXPLAIN (ANALYZE, BUFFERS) SELECT b.id, u.full_name FROM bookings b JOIN users u ON u.id = b.user_id WHERE b.id < 30;
+SET LOCAL enable_hashjoin = on;
+SET LOCAL enable_nestloop = off;
+EXPLAIN (ANALYZE, BUFFERS) SELECT b.id, u.full_name FROM bookings b JOIN users u ON u.id = b.user_id;
+SET LOCAL enable_hashjoin = off;
+SET LOCAL enable_mergejoin = on;
+EXPLAIN (ANALYZE, BUFFERS) SELECT b.id, u.full_name FROM bookings b JOIN users u ON u.id = b.user_id;
+ROLLBACK;
