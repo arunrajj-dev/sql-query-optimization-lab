@@ -1,0 +1,414 @@
+{
+  "meta": {
+    "recordedAt": "2026-11-27T20:15:05.966Z",
+    "postgres": "PostgreSQL 19.0 (Debian 19.0-2.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "settings": [
+      {
+        "name": "effective_cache_size",
+        "setting": "524288",
+        "unit": "8kB"
+      },
+      {
+        "name": "jit",
+        "setting": "off",
+        "unit": null
+      },
+      {
+        "name": "max_parallel_workers_per_gather",
+        "setting": "2",
+        "unit": null
+      },
+      {
+        "name": "shared_buffers",
+        "setting": "16384",
+        "unit": "8kB"
+      },
+      {
+        "name": "work_mem",
+        "setting": "4096",
+        "unit": "kB"
+      }
+    ],
+    "counts": {
+      "bookings": 1000000,
+      "users": 220000,
+      "payments": 800385
+    },
+    "runs": 10,
+    "warmup": 2,
+    "cache": "warm-oriented, no cache flush; first client sample recorded separately",
+    "node": "v24.13.0",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 5 4600H with Radeon Graphics         ",
+    "logicalCores": 12,
+    "clientMemoryBytes": 16497319936
+  },
+  "results": [
+    {
+      "name": "confirmed",
+      "variant": "baseline",
+      "rows": 20,
+      "indexes": [
+        {
+          "indexname": "bookings_pkey",
+          "indexdef": "CREATE UNIQUE INDEX bookings_pkey ON lab.bookings USING btree (id)",
+          "bytes": "22487040"
+        },
+        {
+          "indexname": "payments_pkey",
+          "indexdef": "CREATE UNIQUE INDEX payments_pkey ON lab.payments USING btree (id)",
+          "bytes": "17997824"
+        },
+        {
+          "indexname": "service_providers_pkey",
+          "indexdef": "CREATE UNIQUE INDEX service_providers_pkey ON lab.service_providers USING btree (id)",
+          "bytes": "16384"
+        },
+        {
+          "indexname": "services_pkey",
+          "indexdef": "CREATE UNIQUE INDEX services_pkey ON lab.services USING btree (id)",
+          "bytes": "16384"
+        },
+        {
+          "indexname": "services_provider_id_name_key",
+          "indexdef": "CREATE UNIQUE INDEX services_provider_id_name_key ON lab.services USING btree (provider_id, name)",
+          "bytes": "16384"
+        },
+        {
+          "indexname": "technicians_pkey",
+          "indexdef": "CREATE UNIQUE INDEX technicians_pkey ON lab.technicians USING btree (id)",
+          "bytes": "16384"
+        },
+        {
+          "indexname": "users_email_key",
+          "indexdef": "CREATE UNIQUE INDEX users_email_key ON lab.users USING btree (email)",
+          "bytes": "19341312"
+        },
+        {
+          "indexname": "users_pkey",
+          "indexdef": "CREATE UNIQUE INDEX users_pkey ON lab.users USING btree (id)",
+          "bytes": "4956160"
+        }
+      ],
+      "queries": 1,
+      "firstClientMs": 44.89889999999991,
+      "clientMs": {
+        "median": 46.52685000000008,
+        "p95": 72.20220000000006
+      },
+      "samplesMs": [
+        41.648900000000026,
+        43.38499999999999,
+        42.194999999999936,
+        52.88739999999996,
+        72.20220000000006,
+        51.75839999999994,
+        45.76740000000018,
+        42.96429999999987,
+        47.28629999999998,
+        49.51330000000007
+      ],
+      "planningMs": {
+        "median": 0.088,
+        "p95": 0.113
+      },
+      "executionMs": {
+        "median": 41.664500000000004,
+        "p95": 64.31
+      },
+      "plan": {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 19766.59,
+          "Total Cost": 19768.92,
+          "Plan Rows": 20,
+          "Plan Width": 21,
+          "Actual Rows": 20,
+          "Actual Loops": 1,
+          "Disabled": false,
+          "Shared Hit Blocks": 11454,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Gather Merge",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 19766.59,
+              "Total Cost": 20331.1,
+              "Plan Rows": 4847,
+              "Plan Width": 21,
+              "Actual Rows": 20,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Workers Planned": 2,
+              "Workers Launched": 2,
+              "Shared Hit Blocks": 11454,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Sort",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 18766.57,
+                  "Total Cost": 18771.62,
+                  "Plan Rows": 2020,
+                  "Plan Width": 21,
+                  "Actual Rows": 16.33,
+                  "Actual Loops": 3,
+                  "Disabled": false,
+                  "Sort Key": [
+                    "start_time",
+                    "id"
+                  ],
+                  "Sort Method": "top-N heapsort",
+                  "Sort Space Used": 27,
+                  "Sort Space Type": "Memory",
+                  "Shared Hit Blocks": 11454,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Workers": [
+                    {
+                      "Worker Number": 0,
+                      "Sort Method": "top-N heapsort",
+                      "Sort Space Used": 27,
+                      "Sort Space Type": "Memory"
+                    },
+                    {
+                      "Worker Number": 1,
+                      "Sort Method": "top-N heapsort",
+                      "Sort Space Used": 27,
+                      "Sort Space Type": "Memory"
+                    }
+                  ],
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": true,
+                      "Async Capable": false,
+                      "Relation Name": "bookings",
+                      "Alias": "bookings",
+                      "Startup Cost": 0,
+                      "Total Cost": 18655.67,
+                      "Plan Rows": 2020,
+                      "Plan Width": 21,
+                      "Actual Rows": 1715.67,
+                      "Actual Loops": 3,
+                      "Disabled": false,
+                      "Filter": "((start_time >= '2026-01-01 00:00:00+00'::timestamp with time zone) AND (status = 'confirmed'::text) AND (technician_id = 101))",
+                      "Rows Removed by Filter": 331618,
+                      "Shared Hit Blocks": 11364,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0,
+                      "Workers": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.084,
+        "Triggers": [],
+        "Execution Time": 40.854
+      }
+    },
+    {
+      "name": "confirmed",
+      "variant": "indexed",
+      "rows": 20,
+      "indexes": [
+        {
+          "indexname": "bookings_confirmed_cover_idx",
+          "indexdef": "CREATE INDEX bookings_confirmed_cover_idx ON lab.bookings USING btree (technician_id, start_time, id) INCLUDE (total_amount) WHERE (status = 'confirmed'::text)",
+          "bytes": "9895936"
+        },
+        {
+          "indexname": "bookings_pkey",
+          "indexdef": "CREATE UNIQUE INDEX bookings_pkey ON lab.bookings USING btree (id)",
+          "bytes": "22487040"
+        },
+        {
+          "indexname": "payments_pkey",
+          "indexdef": "CREATE UNIQUE INDEX payments_pkey ON lab.payments USING btree (id)",
+          "bytes": "17997824"
+        },
+        {
+          "indexname": "service_providers_pkey",
+          "indexdef": "CREATE UNIQUE INDEX service_providers_pkey ON lab.service_providers USING btree (id)",
+          "bytes": "16384"
+        },
+        {
+          "indexname": "services_pkey",
+          "indexdef": "CREATE UNIQUE INDEX services_pkey ON lab.services USING btree (id)",
+          "bytes": "16384"
+        },
+        {
+          "indexname": "services_provider_id_name_key",
+          "indexdef": "CREATE UNIQUE INDEX services_provider_id_name_key ON lab.services USING btree (provider_id, name)",
+          "bytes": "16384"
+        },
+        {
+          "indexname": "technicians_pkey",
+          "indexdef": "CREATE UNIQUE INDEX technicians_pkey ON lab.technicians USING btree (id)",
+          "bytes": "16384"
+        },
+        {
+          "indexname": "users_email_key",
+          "indexdef": "CREATE UNIQUE INDEX users_email_key ON lab.users USING btree (email)",
+          "bytes": "19341312"
+        },
+        {
+          "indexname": "users_pkey",
+          "indexdef": "CREATE UNIQUE INDEX users_pkey ON lab.users USING btree (id)",
+          "bytes": "4956160"
+        }
+      ],
+      "queries": 1,
+      "firstClientMs": 2.0641999999998006,
+      "clientMs": {
+        "median": 2.1329999999999245,
+        "p95": 2.345700000000079
+      },
+      "samplesMs": [
+        2.038400000000138,
+        2.1603000000000065,
+        2.3412000000000717,
+        2.141199999999799,
+        2.12480000000005,
+        1.8044999999999618,
+        1.8644000000001597,
+        1.8669999999999618,
+        2.1960999999998876,
+        2.345700000000079
+      ],
+      "planningMs": {
+        "median": 0.105,
+        "p95": 0.151
+      },
+      "executionMs": {
+        "median": 0.048,
+        "p95": 0.063
+      },
+      "plan": {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.42,
+          "Total Cost": 1.32,
+          "Plan Rows": 20,
+          "Plan Width": 21,
+          "Actual Rows": 20,
+          "Actual Loops": 1,
+          "Disabled": false,
+          "Shared Hit Blocks": 4,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Only Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Forward",
+              "Index Name": "bookings_confirmed_cover_idx",
+              "Relation Name": "bookings",
+              "Alias": "bookings",
+              "Startup Cost": 0.42,
+              "Total Cost": 217.36,
+              "Plan Rows": 4847,
+              "Plan Width": 21,
+              "Actual Rows": 20,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Index Cond": "((technician_id = 101) AND (start_time >= '2026-01-01 00:00:00+00'::timestamp with time zone))",
+              "Rows Removed by Index Recheck": 0,
+              "Heap Fetches": 0,
+              "Index Searches": 1,
+              "Shared Hit Blocks": 4,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.103,
+        "Triggers": [],
+        "Execution Time": 0.042
+      }
+    }
+  ]
+}
