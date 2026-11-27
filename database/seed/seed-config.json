@@ -1,0 +1,10 @@
+{
+  "sizes": {
+    "small": 10000,
+    "medium": 100000,
+    "large": 1000000
+  },
+  "seed": 42,
+  "completed": 70,
+  "confirmed": 20
+}
